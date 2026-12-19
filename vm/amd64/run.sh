@@ -1,7 +1,7 @@
 tar xzvf openbsd-amd64.tar.gz
 rm localds.img
 mkdir -p cidata
-cp ../../port-6.2.4.diff cidata/
+cp ../../port-6.3.1.diff cidata/
 cp ../../oci/swift-bootstrap-amd64/user-data cidata/
 cp ../../oci/swift-bootstrap-amd64/meta-data cidata/
 xorriso -volid CIDATA -joliet on -rockridge on -outdev localds.img -map ./cidata/ /

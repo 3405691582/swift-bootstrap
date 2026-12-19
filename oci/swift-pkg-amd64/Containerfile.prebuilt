@@ -1,0 +1,4 @@
+FROM scratch
+LABEL org.opencontainers.image.source=https://github.com/3405691582/swift-bootstrap
+LABEL org.opencontainers.image.description="OpenBSD/amd64 binary packages for Swift."
+COPY swift-6.4.0.tgz swift-foundation-6.4.0.tgz swift-libdispatch-6.4.0.tgz swift-stdlib-6.4.0.tgz swift-swiftpm-6.4.0.tgz swift-testing-6.4.0.tgz swift-xctest-6.4.0.tgz /usr/local/share/swift/

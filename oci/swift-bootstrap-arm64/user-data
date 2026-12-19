@@ -13,15 +13,15 @@ write_files:
     mount /dev/sd3c /mnt/cidata
     mkdir /mnt/tmp/
     export PATH=/usr/local/bin:$PATH TMPDIR=/mnt/tmp/ HOME=/mnt/
-    pkg_add bash ninja python%3 e2fsprogs libxml curl rsync--minimal cmake
+    pkg_add bash ninja python%3 e2fsprogs libxml curl rsync--minimal cmake llvm%19 llvm%21
     ftp -o /mnt/ports.tar.gz $(cloud-init query ds.meta_data.ports)
     tar xzf /mnt/ports.tar.gz -C /mnt/
-    patch -d /mnt/ports -p0 -i /mnt/cidata/port-6.2.4.diff
+    patch -d /mnt/ports -p0 -i /mnt/cidata/port-6.3.1.diff
     sysctl -w kern.maxfiles=28000
     ulimit -d unlimited -n unlimited
-    env PORTSDIR=/mnt/ports make -C /mnt/ports/lang/swift/ bootstrap
+    env PORTSDIR=/mnt/ports make -C /mnt/ports/lang/swift/ makesum
     env PORTSDIR=/mnt/ports make -C /mnt/ports/lang/swift/ bootstrap-package
-    tar cvf /dev/sd1c -C /mnt/ports/pobj/swift-6.2.4/ swift-bootstrap-6.2.4-arm64.tar.gz
+    tar cvf /dev/sd1c -C /mnt/ports/pobj/swift-6.3.1/ swift-bootstrap-6.3.1-arm64.tar.gz
     df -h
     halt -p
   path: /etc/rc.local
